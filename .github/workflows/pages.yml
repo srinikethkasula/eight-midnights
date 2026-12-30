@@ -1,0 +1,17 @@
+name: Publish the site
+on:
+  push: {branches: [main]}
+  workflow_dispatch:
+permissions: {contents: read, pages: write, id-token: write}
+jobs:
+  publish:
+    # GitHub's default machines were stuck in a queue, so ask three kinds. Each publishes the same files.
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, ubuntu-24.04-arm, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/upload-pages-artifact@v3
+        with: {path: docs, name: "site-${{ matrix.os }}"}
+      - uses: actions/deploy-pages@v4
+        with: {artifact_name: "site-${{ matrix.os }}"}
