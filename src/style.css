@@ -65,3 +65,5 @@ textarea.plain{font:400 16px/1.5 'Albert Sans Variable',sans-serif;min-height:12
 @media(max-width:600px){section p{font-size:16.5px;margin-top:10px}#time{font-size:26px}#dots button{width:19px}#clock{min-width:112px}.row{margin-top:16px}#big:not(.low){padding-bottom:30vh}}
 @media(max-height:520px){#ui>section{max-width:46vw}h2{font-size:32px}h1{font-size:52px}section p{font-size:15.5px;margin-top:8px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;transition-duration:.01s!important}}
+
+@media(max-width:400px){#top{gap:4px}#dots button{width:16px}#clock{min-width:106px}}

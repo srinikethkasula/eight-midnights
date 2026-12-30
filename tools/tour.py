@@ -16,7 +16,7 @@ with sync_playwright() as p:
     pg.on('console',lambda m:log('LOG '+m.text[:300]) if m.type=='error' else None);pg.on('pageerror',lambda e:log(f'ERR {e}'));pg.on('response',lambda r:log(f'HTTP {r.status} {r.url}') if r.status>=400 else None)
     if body: pg.route('**/gift/*.bin',lambda r:r.fulfill(body=body))
     shot=lambda:ims.append(pg.screenshot());cur=lambda:pg.locator('#ui section:not(.bye)')
-    pg.goto(link);pg.wait_for_function('!document.querySelector("#start").disabled',timeout=60000);log('ready');shot();pg.click('#start')
+    pg.add_init_script('Navigator.prototype.canShare=undefined');pg.goto(link);pg.wait_for_function('!document.querySelector("#start").disabled',timeout=60000);log('ready');shot();pg.click('#start')
     for n in range(8):
         cur().locator('.btn').first.wait_for(timeout=60000);pg.wait_for_timeout(900);log('at '+cur().inner_text().split('\n')[0]);shot()
         cur().locator('.btn').first.click();pg.get_by_text('Skip this one').click(timeout=15000);pg.wait_for_timeout(1500)
