@@ -14,7 +14,7 @@ with sync_playwright() as p:
     link=mk.input_value('#out textarea');mk.close()
     pg=b.new_page(viewport=dict(width=w,height=h),has_touch=w<700);T0=time.time();log=lambda s:print(f'{time.time()-T0:5.1f}',s,flush=True)
     pg.on('console',lambda m:log('LOG '+m.text[:300]) if m.type=='error' else None);pg.on('pageerror',lambda e:log(f'ERR {e}'));pg.on('response',lambda r:log(f'HTTP {r.status} {r.url}') if r.status>=400 else None)
-    if body: pg.route('**/gift/*.bin',lambda r:r.fulfill(body=body))
+    if body: pg.route('**/gift/*.bin',lambda r:r.fulfill(body=body,headers={'access-control-allow-origin':'*'}))
     shot=lambda:ims.append(pg.screenshot());cur=lambda:pg.locator('#ui section:not(.bye)')
     pg.add_init_script('Navigator.prototype.canShare=undefined');pg.goto(link);pg.wait_for_function('!document.querySelector("#start").disabled',timeout=60000);log('ready');shot();pg.click('#start')
     for n in range(8):
