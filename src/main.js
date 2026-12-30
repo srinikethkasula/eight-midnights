@@ -100,7 +100,7 @@ async function strike(s,i,me){
  const mine=gift.stops[s.id]||{},last=i===STOPS.length-1,kids=[]
  if(mine.photo)kids.push(el('img',{className:'snap',src:mine.photo,alt:'A photo of ours'}))
  if(mine.note)kids.push(p(mine.note,'hand'))
- let ta;if(s.q){kids.push(p(s.q));ta=el('textarea',{id:'note',ariaLabel:s.q,placeholder:'Write it here if you like. It stays on your phone until you share it.',value:S.notes[s.id]||'',maxLength:240});ta.oninput=()=>{S.notes[s.id]=ta.value;store.set()};kids.push(ta)}
+ let ta;if(s.q){kids.push(p(s.q));ta=el('textarea',{id:'note',ariaLabel:s.q,placeholder:'Write it here if you like. It stays on this device until you share it.',value:S.notes[s.id]||'',maxLength:240});ta.oninput=()=>{S.notes[s.id]=ta.value;store.set()};kids.push(ta)}
  const nx=btn(last?'Stay up here a minute':`Fly west to ${STOPS[i+1].city}`,()=>{});if(!mine.note&&!s.q)kids.push(p('Eight midnights, and this was the last one. There’s something I came all this way to ask.'))
  if(i===0)kids.push(p('Tap the sky for more fireworks. Every midnight also gives you one line of a song.','small'))
  show('tall',...kids,row(nx));await press(nx);alive=false;if(me!==token)return
