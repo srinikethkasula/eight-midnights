@@ -1,0 +1,9 @@
+import fs from 'fs';import * as A from 'astronomy-engine'
+const L=fs.readFileSync('raw/earth/hyg.csv','utf8').split('\n'),h=L[0].replace(/"/g,'').split(','),ix=n=>h.indexOf(n);const st=[]
+for(const l of L.slice(1)){const f=l.replace(/"/g,'').split(',');const m=+f[ix('mag')];if(f.length>10&&m<6.2&&m>-5)st.push([+f[ix('ra')],+f[ix('dec')],m,+f[ix('ci')]||0.5,f[ix('proper')]])}
+st.sort((a,b)=>a[2]-b[2]);const F=new Int16Array(st.length*4);st.forEach((s,i)=>F.set([s[0]/24*65535-32768,s[1]/90*32767,s[2]*1000,s[3]*1000],i*4));fs.writeFileSync('public/e/stars.bin',Buffer.from(F.buffer))
+console.log(st.length,'stars',st.slice(0,3));const o={};for(const n of['Betelgeuse','Bellatrix','Alnitak','Alnilam','Mintaka','Saiph','Rigel','Sirius','Aldebaran'])o[n]=st.find(s=>s[4]===n)?.slice(0,3)
+const ST=JSON.parse(`{"wall":[40.6767,117.24,8],"taj":[27.1751,78.0421,5.5],"petra":[30.3222,35.4517,3],"giza":[29.9765,31.1313,2],"colosseum":[41.8902,12.4922,1],"rio":[-22.9519,-43.2105,-3],"machu":[-13.1631,-72.545,-5],"chichen":[20.6829,-88.5686,-6]}`),P={}
+for(const k in ST){const[la,lo,z]=ST[k],t=new Date(Date.UTC(2027,0,1)-z*36e5),ob=new A.Observer(la,lo,0);P[k]={gst:A.SiderealTime(t)};for(const n of['Moon','Venus','Mars','Jupiter','Saturn']){const e=A.Equator(n,t,ob,true,true),hz=A.Horizon(t,ob,e.ra,e.dec,'normal');P[k][n]=[+e.ra.toFixed(4),+e.dec.toFixed(3),+hz.altitude.toFixed(1),+hz.azimuth.toFixed(1),+A.Illumination(n,t).mag.toFixed(2)]}
+ P[k].moonlit=+A.Illumination('Moon',t).phase_fraction.toFixed(3);const e=o.Alnilam,j=A.Horizon(t,ob,e[0],e[1],'normal');console.log(k,'moon alt',P[k].Moon[2],'jup',P[k].Jupiter.slice(2),'mars',P[k].Mars.slice(2),'orion alt/az',j.altitude.toFixed(0),j.azimuth.toFixed(0),'lit',P[k].moonlit)}
+fs.mkdirSync('src',{recursive:true});fs.writeFileSync('src/sky.json',JSON.stringify({orion:o,P}))
